@@ -116,7 +116,7 @@ function init(){
 }
 function render(){
   const m=$('#main');m.innerHTML='';
-  const list=items.filter(it=>(flt.book==='全部'||it.book===flt.book)&&(flt.st==='全部'||(flt.st==='待確認'&&held(it))||(flt.st==='年代待確認'&&it.done&&it.conf==='low'))&&(!flt.q||(it.name+it.id).toLowerCase().includes(flt.q.toLowerCase())));
+  const list=items.filter(it=>(flt.book==='全部'||it.book===flt.book)&&(flt.st==='全部'||(flt.st==='待確認'&&held(it))||(flt.st==='年代待確認'&&it.done&&it.lowb))&&(!flt.q||(it.name+it.id).toLowerCase().includes(flt.q.toLowerCase())));
   let book='',bl=null,key='';
   list.forEach(it=>{
     if(it.book!==book){book=it.book;m.append(el('h2',null,`《${book}》`))}
@@ -147,7 +147,7 @@ function show(){
   else{st.innerHTML=`<img src="${img(it,ver)}" alt="${esc(it.name)} ${ver} 版"><img class="top" src="${img(it,'O')}" alt="${esc(it.name)} 建築師原圖"><div class="handle"></div><span class="lab l">${ver} 版</span><span class="lab r">原圖</span>`;st.style.setProperty('--cut',cut+'%');
     const mv=e=>{const r=st.getBoundingClientRect();cut=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));st.style.setProperty('--cut',cut+'%')};
     st.onpointerdown=e=>{st.setPointerCapture(e.pointerId);mv(e);st.onpointermove=mv};st.onpointerup=()=>{st.onpointermove=null}}
-  const v2=ver==='B'?'B':'A',s=it.st[v2],conf={high:'高',medium:'中',low:'低（待建築師確認）'}[it.conf];
+  const v2=ver==='B'?'B':'A',s=it.st[v2],conf={high:'高',medium:'中',low:'低'}[it.conf]+(it.lowb?'｜本棟設定年代待建築師確認':'');
   const pill=x=>`<span class="pill ${x.hold?'hold':x.final.includes('未複驗')?'mid':''}">${esc(x.final)}</span>`;
   const ul=a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<div>無</div>';
   $('#side').innerHTML=`<h4>${esc(it.name)}</h4><div class="idline">${it.id}/${ver==='M'||ver==='O'?'A':ver}/${it.rev}　《${it.book}》第 ${it.no} 棟・第 ${it.seq}/${it.n} 張</div>
