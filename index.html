@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>歷史建築復原圖｜時代情境後製檢視</title>
 <style>
@@ -85,7 +86,7 @@ footer{max-width:1280px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 </header>
 <div class="bar"><div class="in" id="filters"></div></div>
 <main id="main"></main>
-<footer>檢視頁的 A、B 圖由印刷放大檔縮小而成，與雲端硬碟的印刷檔為同一影像。影像放大採 AI 超解析，放大後的細節為推估重建；各張原生像素與放大倍率列於說明欄與清單。</footer>
+<footer>檢視頁的 A、B 圖由印刷放大檔縮小而成；雲端硬碟的檔案為同一影像再經 JPEG 壓縮。影像放大採 AI 超解析，放大後的細節為推估重建；各張原生像素與放大倍率列於說明欄與清單。</footer>
 
 <dialog id="dlg" aria-label="單張檢視">
   <div class="dl">
@@ -103,7 +104,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&g
 let D,items=[],flt={book:'全部',st:'全部',q:''},cur=null,ver='A',cut=50;
 const img=(it,t)=>`img/${it.id}_${t}_${it.rev}.jpg`;
 const held=it=>it.done&&(it.st.A.hold||it.st.B.hold);
-fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{D=d;items=d.items.slice().sort((a,b)=>(a.book<b.book?1:a.book>b.book?-1:0)||a.no-b.no||a.seq-b.seq);init()});
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{D=d;const BO={'環島遺踪':0,'轉角風情':1};items=d.items.slice().sort((a,b)=>(BO[a.book]-BO[b.book])||a.no-b.no||a.seq-b.seq);init()});
 function init(){
   const s=D.stat;
   $('#stats').innerHTML=[['復原圖總數',D.total],['已完成',s.pass+s.review],['待確認',s.review],['未完成',s.todo],['年代待建築師確認',D.low_conf.length+' 棟']].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
@@ -156,7 +157,7 @@ function show(){
   <div class="sec"><b>生成圖新增內容（B 版）</b>${esc(it.added)||'—'}</div>
   <div class="sec"><b>A 版合成</b>合成區域占畫面 ${(it.mask*100).toFixed(1)}%；保留 ${it.kept} 處、因落在建築保護框內而剔除 ${it.dropped} 處（剔除處沿用原圖）。${it.aligned?'':'本張對位未達標準，A 版列待確認。'}</div>
   <div class="sec"><b>B 版與原圖的建築差異</b>${ul(it.changes)}</div>
-  <div class="sec"><b>待確認事項</b>${ul([...(it.issues||[]),...(it.aqc||[]),...(s.note?[s.note]:[])])}</div>
+  <div class="sec"><b>檢查備註與待確認事項</b>${ul([...(it.issues||[]),...(it.aqc||[]),...(s.note?[s.note]:[])])}</div>
   <div class="sec"><b>年代依據</b>${esc(it.basis)}</div>
   <div class="sec"><b>解析度</b>原圖 ${it.orig.join('×')} px；生成圖原生 ${it.gen.join('×')} px；印刷檔 ${it.out.join('×')} px（AI 放大）。<br>原生像素的有效解析度：印 15 cm 寬＝建築區 ${it.ppi['15'].A}／新增區 ${it.ppi['15'].B} ppi；20 cm＝${it.ppi['20'].A}／${it.ppi['20'].B} ppi；30 cm＝${it.ppi['30'].A}／${it.ppi['30'].B} ppi。</div>
   <div class="sec"><b>檔案</b>雲端硬碟：${esc(it.cloud.A)}、${esc(it.cloud.B)}（CMYK・FOGRA39；A：長邊 ${it.cloudq.A[0]} px、JPEG 品質 ${it.cloudq.A[1]}、${it.cloudq.A[3]} MB；B：長邊 ${it.cloudq.B[0]} px、JPEG 品質 ${it.cloudq.B[1]}、${it.cloudq.B[3]} MB）。完整印刷檔 A ${it.mb.A} MB、B ${it.mb.B} MB。採用第 ${it.attempt} 次生成（共 ${it.attempts} 次）。</div>`;
