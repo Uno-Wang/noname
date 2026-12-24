@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>歷史建築復原圖｜時代情境後製檢視</title>
+<title>歷史建築復原圖｜時代情境後製檢視（r2 建築優先版）</title>
 <style>
 :root{--bg:#f4efe6;--ink:#2b2622;--mut:#7a6f63;--line:#d9cfbf;--card:#fffdf8;--acc:#8a3b2a;--ok:#2f6b4f;--warn:#b0651a;--hold:#a3282a}
 *{box-sizing:border-box}
@@ -69,25 +69,25 @@ footer{max-width:1280px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 </head>
 <body>
 <header>
-  <h1>歷史建築復原圖｜時代情境後製檢視</h1>
-  <div class="sub">《環島遺踪》《轉角風情》彩色復原圖，加入各建築所屬年代的街頭日常。每張提供 A、B 兩個版本，供逐張比對與回覆修改意見。</div>
+  <h1>歷史建築復原圖｜時代情境後製檢視 <small style="font-size:15px;color:var(--acc)">r2 建築優先版</small></h1>
+  <div class="sub">《環島遺踪》《轉角風情》彩色復原圖。r2 依建築師意見修訂：建築是畫面的主角，新增的人與車具減量、只作襯托；印刷檔不再使用 AI 放大，建築的每一道線都來自建築師原圖。</div>
   <div class="stats" id="stats"></div>
   <details class="guide" open>
-    <summary>版本說明與回覆方式</summary>
+    <summary>r2 與前一版的差別、版本說明與回覆方式</summary>
     <ul>
-      <li><b>A 建築保真版</b>：以建築師原圖為底，只合成新增的人、車與街道設施；合成區域以外的像素與原圖相同。</li>
-      <li><b>B 整體重繪版</b>：整張由 Image 2 重繪，光影與質感一致；建築與原圖的差異逐條列在每張的說明欄。</li>
-      <li>點開任一張，可切換「原圖／A／B／A 合成區域／建築局部比對」，並左右拖曳與原圖比對。</li>
-      <li>「建築局部比對」把每張建築上與原圖差異最大的 6 個位置放大並排，供逐處核對磚縫、窗格、雕飾與既有文字。</li>
-      <li>回覆修改意見時，引用圖號與版本，例如 <code>H02-2/B/r1</code>；每張都有「複製連結」可直接貼到群組。</li>
-      <li>標示 <span class="pill hold">待確認</span> 的版本尚有列出的問題，不列入可印刷成品。</li>
-      <li>新增內容不含任何文字與旗幟；印刷用大檔另存於雲端硬碟「02.情境後製成品」資料夾，逐張規格見 <a href="清單.csv">清單.csv</a>。</li>
+      <li><b>人物減量</b>：新增人數上限較 r1 減半以上；原圖已有足夠人物的張數不再加人，只補停放的車具；依規則沒有合規新增物的張數標示「不新增」，A 版即原圖的放大檔。新增人物以小、遠、背面或側面、素色服裝為原則，不使用制服與和服。不新增電桿、路燈、行道樹等固定設施。</li>
+      <li><b>A 建築保真版（主線）</b>：以建築師原圖為底，只合成新增的人與車具本身（先定位每一件新增物，生成圖其他地方的重繪差異一律不採用）。合成區域以外是原圖的傳統放大（Lanczos 內插加輕度銳化），程式逐像素驗證；合成區域逐張公開在「A 合成區域」。</li>
+      <li><b>建築局部比對</b>：每張取建築上細節最密的 6 處，把原圖像素與 A 印刷檔以印刷尺寸並排，供核對磚縫、窗格、雕飾與既有文字。</li>
+      <li><b>B 參考版</b>：整張由 Image 2 重繪，光影一致，但建築細節與原圖有差異；每張附抽查結果（差異最大的 6 處放大比對與整張判讀，不是逐構件窮舉）。</li>
+      <li><b>與前一版比較</b>：可左右拖曳比對 r2 與 r1 的 A 版。完整的 r1 在 <a href="r1.html">r1 檢視頁</a>。</li>
+      <li>回覆修改意見時，引用圖號、版本與局部編號，例如 <code>H02-1/A/r2 局部 #3</code>；編號以外的位置以「方位＋構件名」描述或附截圖。每張都有「複製連結」可直接貼到群組。</li>
+      <li>標示 <span class="pill hold">待確認</span> 的版本尚有列出的問題，不列入可印刷成品。逐張規格見 <a href="清單.csv">清單.csv</a>；印刷用檔案在雲端硬碟「03.情境後製成品 r2 建築優先版」資料夾。</li>
     </ul>
   </details>
 </header>
 <div class="bar"><div class="in" id="filters"></div></div>
 <main id="main"></main>
-<footer>檢視頁的 A、B 圖由印刷放大檔縮小而成；雲端硬碟的檔案為同一影像再經 JPEG 壓縮。影像放大採 AI 超解析，放大後的細節為推估重建；各張原生像素與放大倍率列於說明欄與清單。</footer>
+<footer>檢視頁的 A、B 圖由印刷檔縮小而成；雲端硬碟的檔案為同一影像再經 JPEG 壓縮。r2 的印刷檔以傳統內插放大，不增加原圖沒有的細節；各張原生像素、有效解析度與建議最大印寬列於說明欄與清單。CMYK 為暫定分色（FOGRA39），印刷廠條件確定後重轉。</footer>
 
 <dialog id="dlg" aria-label="單張檢視">
   <div class="dl">
@@ -103,28 +103,29 @@ footer{max-width:1280px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 let D,items=[],flt={book:'全部',st:'全部',q:''},cur=null,ver='A',cut=50;
-const img=(it,t)=>`img/${it.id}_${t}_${it.rev}.jpg`;
-const held=it=>it.done&&(it.st.A.hold||it.st.B.hold);
+const img=(it,t)=>t==='O'?`img/${it.id}_O_r1.jpg`:t==='R'?`img/${it.id}_A_r1.jpg`:`img/${it.id}_${t}_${it.rev}.jpg`;
+const SINGLE=['M','O','D','E'];
+const held=it=>it.done&&it.st.A.hold;
 fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{D=d;const BO={'環島遺踪':0,'轉角風情':1};items=d.items.slice().sort((a,b)=>(BO[a.book]-BO[b.book])||a.no-b.no||a.seq-b.seq);init()});
 function init(){
   const s=D.stat;
-  $('#stats').innerHTML=[['復原圖總數',D.total],['已完成',s.pass+s.review],['待確認',s.review],['未完成',s.todo],['年代待建築師確認',D.low_conf.length+' 棟']].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+  $('#stats').innerHTML=[['復原圖總數',D.total],['A 版成品複驗通過',s.a_pass],['不新增（沿用原圖）',s.a_none],['A 版待確認',s.a_hold],['未完成',s.todo],['B 參考版待確認',s.b_hold+s.b_unaudited],['年代待建築師確認',D.low_conf.length+' 棟']].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
   const f=$('#filters');
   const mk=(grp,vals)=>vals.forEach(v=>{const b=el('button','chip'+(flt[grp]===v?' on':''),v);b.onclick=()=>{flt[grp]=v;[...f.querySelectorAll(`[data-g=${grp}]`)].forEach(x=>x.classList.toggle('on',x===b));render()};b.dataset.g=grp;f.append(b)});
-  mk('book',['全部','環島遺踪','轉角風情']);f.append(el('span',null,'｜'));mk('st',['全部','待確認','年代待確認']);
+  mk('book',['全部','環島遺踪','轉角風情']);f.append(el('span',null,'｜'));mk('st',['全部','待確認','年代待確認','有新增人物']);
   const q=el('input');q.type='search';q.placeholder='搜尋建築名或圖號';q.setAttribute('aria-label','搜尋建築名或圖號');q.oninput=()=>{flt.q=q.value.trim();render()};f.append(q);
   render();route();window.addEventListener('hashchange',route);
 }
 function render(){
   const m=$('#main');m.innerHTML='';
-  const list=items.filter(it=>(flt.book==='全部'||it.book===flt.book)&&(flt.st==='全部'||(flt.st==='待確認'&&held(it))||(flt.st==='年代待確認'&&it.done&&it.lowb))&&(!flt.q||(it.name+it.id).toLowerCase().includes(flt.q.toLowerCase())));
+  const list=items.filter(it=>(flt.book==='全部'||it.book===flt.book)&&(flt.st==='全部'||(flt.st==='待確認'&&held(it))||(flt.st==='年代待確認'&&it.done&&it.lowb)||(flt.st==='有新增人物'&&it.done&&it.ppl.act>0))&&(!flt.q||(it.name+it.id).toLowerCase().includes(flt.q.toLowerCase())));
   let book='',bl=null,key='';
   list.forEach(it=>{
     if(it.book!==book){book=it.book;m.append(el('h2',null,`《${book}》`))}
     const k=it.book+it.no;
     if(k!==key){key=k;bl=el('section','bl');bl.append(el('h3',null,`${String(it.no).padStart(2,'0')}　${esc(it.name)}<small>${it.id.split('-')[0]}</small>`));const g=el('div','grid');bl.append(g);m.append(bl)}
     const c=el('button','card');
-    if(it.done){c.innerHTML=`<img loading="lazy" src="${img(it,'t')}" alt="${esc(it.name)} ${it.id} A 版縮圖"><span class="tag ${held(it)?'hold':''}">${held(it)?'待確認':'完成'}</span><div class="cap"><span>${it.id}</span><span>${it.era} 年</span></div>`;c.onclick=()=>{location.hash=`#${it.id}/A/${it.rev}`}}
+    if(it.done){c.innerHTML=`<img loading="lazy" src="${img(it,'t')}" alt="${esc(it.name)} ${it.id} A 版縮圖"><span class="tag ${held(it)?'hold':''}">${held(it)?'待確認':it.none?'不新增':'完成'}</span><div class="cap"><span>${it.id}</span><span>${it.era} 年</span></div>`;c.onclick=()=>{location.hash=`#${it.id}/A/${it.rev}`}}
     else{c.innerHTML=`<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><span class="tag todo">未完成</span><div class="cap"><span>${it.id}</span><span></span></div>`;c.disabled=true}
     bl.querySelector('.grid').append(c);
   });
@@ -132,41 +133,46 @@ function render(){
 }
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));if(!h){if($('#dlg').open)$('#dlg').close();return}
-  const [id,v]=h.split('/');const it=items.find(x=>x.id===id&&x.done);if(!it)return;
-  cur=it;ver=['A','B','M','O','D'].includes(v)?v:'A';show();if(!$('#dlg').open)$('#dlg').showModal();
+  const [id,v,rv]=h.split('/');if(rv==='r1'){location.replace('r1.html#'+h);return}
+  const it=items.find(x=>x.id===id&&x.done);if(!it)return;
+  cur=it;ver=['A','B','M','O','D','E','R'].includes(v)?v:'A';show();if(!$('#dlg').open)$('#dlg').showModal();
 }
 function show(){
   const it=cur,vt=$('#vtop');vt.innerHTML='';
-  [['O','原圖'],['A','A 建築保真版'],['B','B 整體重繪版'],['M','A 合成區域'],['D','建築局部比對']].forEach(([k,n])=>{const b=el('button','vbtn'+(ver===k?' on':''),n);b.onclick=()=>{location.hash=`#${it.id}/${k}/${it.rev}`};vt.append(b)});
+  [['O','原圖'],['A','A 建築保真版'],['R','與前一版 r1 比較'],['M','A 合成區域'],['D','建築局部比對'],['B','B 參考版'],['E','B 建築抽查']].forEach(([k,n])=>{const b=el('button','vbtn'+(ver===k?' on':''),n);b.onclick=()=>{location.hash=`#${it.id}/${k}/${it.rev}`};vt.append(b)});
   vt.append(el('span','sp'));
   const idx=items.filter(x=>x.done),i=idx.indexOf(it);
-  const nav=(t,d)=>{const b=el('button','vbtn',t);b.onclick=()=>{const n=idx[(i+d+idx.length)%idx.length];location.hash=`#${n.id}/${(ver==='M'||ver==='O'||ver==='D')?'A':ver}/${n.rev}`};return b};
+  const nav=(t,d)=>{const b=el('button','vbtn',t);b.onclick=()=>{const n=idx[(i+d+idx.length)%idx.length];location.hash=`#${n.id}/${(SINGLE.includes(ver)?'A':ver)}/${n.rev}`};return b};
   vt.append(nav('← 上一張',-1),nav('下一張 →',1));const x=el('button','vbtn','關閉');x.onclick=()=>{history.pushState('',document.title,location.pathname);$('#dlg').close()};vt.append(x);
   const st=$('#stage');
-  if(ver==='B'&&!it.aligned){st.innerHTML=`<img src="${img(it,'B')}" alt="${esc(it.name)} B 版"><span class="lab l">B 版（本張與原圖未對位，不提供拖曳比對）</span>`}
-  else if(ver==='O'||ver==='M'||ver==='D'){const cap={O:'建築師原圖',M:'亮區＝A 版合成進來的區域；藍框＝建築保護框',D:'上排：原圖與 B 版，紅框為差異最大的位置；下排：各位置局部放大，左原圖、右 B 版'}[ver];st.innerHTML=`<img src="${img(it,ver)}" alt="${esc(it.name)} ${cap}"><span class="lab l">${cap}</span>`}
-  else{st.innerHTML=`<img src="${img(it,ver)}" alt="${esc(it.name)} ${ver} 版"><img class="top" src="${img(it,'O')}" alt="${esc(it.name)} 建築師原圖"><div class="handle"></div><span class="lab l">${ver} 版</span><span class="lab r">原圖</span>`;st.style.setProperty('--cut',cut+'%');
+  const sld=(base,top,l1,l2)=>{st.innerHTML=`<img src="${base}" alt="${esc(it.name)} ${l1}"><img class="top" src="${top}" alt="${esc(it.name)} ${l2}"><div class="handle"></div><span class="lab l">${l1}</span><span class="lab r">${l2}</span>`;st.style.setProperty('--cut',cut+'%');
     const mv=e=>{const r=st.getBoundingClientRect();cut=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));st.style.setProperty('--cut',cut+'%')};
-    st.onpointerdown=e=>{st.setPointerCapture(e.pointerId);mv(e);st.onpointermove=mv};st.onpointerup=()=>{st.onpointermove=null}}
-  const v2=ver==='B'?'B':'A',s=it.st[v2],conf={high:'高',medium:'中',low:'低'}[it.conf]+(it.lowb?'｜本棟設定年代待建築師確認':'');
-  const pill=x=>`<span class="pill ${x.hold?'hold':x.final.includes('未複驗')?'mid':''}">${esc(x.final)}</span>`;
+    st.onpointerdown=e=>{st.setPointerCapture(e.pointerId);mv(e);st.onpointermove=mv};st.onpointerup=()=>{st.onpointermove=null}};
+  st.onpointerdown=null;st.onpointermove=null;
+  if(ver==='B'&&!it.aligned){st.innerHTML=`<img src="${img(it,'B')}" alt="${esc(it.name)} B 參考版"><span class="lab l">B 參考版（本張與原圖未對位，不提供拖曳比對）</span>`}
+  else if(SINGLE.includes(ver)){const cap={O:'建築師原圖',M:'亮區＝A 版合成進來的區域；藍框＝建築保護框（框內一律沿用原圖）',D:'上：A 版全圖，紅框為建築上細節最密的 6 處；下：各處以印刷尺寸放大，左為原圖像素、右為 A 印刷檔',E:'B 參考版抽查。上排：原圖與 B，紅框為差異最大的位置；下排：各位置局部放大，左原圖、右 B'}[ver];st.innerHTML=`<img src="${img(it,ver)}" alt="${esc(it.name)} ${cap}"><span class="lab l">${cap}</span>`}
+  else if(ver==='R'){sld(img(it,'A'),img(it,'R'),'r2 A 版','r1 A 版（前一版）')}
+  else{sld(img(it,ver),img(it,'O'),ver==='A'?'A 版':'B 參考版','原圖')}
+  const vv=(ver==='B'||ver==='E')?'B':'A',conf={high:'高',medium:'中',low:'低'}[it.conf]+(it.lowb?'｜本棟設定年代待建築師確認':'');
+  const pill=x=>`<span class="pill ${x.hold?'hold':''}">${esc(x.final)}</span>`;
   const ul=a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<div>無</div>';
-  $('#side').innerHTML=`<h4>${esc(it.name)}</h4><div class="idline">${it.id}/${(ver==='M'||ver==='O'||ver==='D')?'A':ver}/${it.rev}　《${it.book}》第 ${it.no} 棟・第 ${it.seq}/${it.n} 張</div>
-  <div>A 版 ${pill(it.st.A)}　B 版 ${pill(it.st.B)}</div>
+  const p=it.ppl;
+  $('#side').innerHTML=`<h4>${esc(it.name)}</h4><div class="idline">${it.id}/${vv}/${it.rev}　《${it.book}》第 ${it.no} 棟・第 ${it.seq}/${it.n} 張</div>
+  <div>A 版 ${pill(it.st.A)}　B ${pill(it.st.B)}</div>
   <button class="copy" id="cp">複製本張連結</button>
   <dl class="kv"><dt>設定年代</dt><dd>${it.era} 年（可成立區間 ${it.era_range}）</dd><dt>年代可信度</dt><dd>${conf}</dd><dt>地點</dt><dd>${esc(it.city)}・${esc(it.street)}</dd><dt>行車方向</dt><dd>靠${it.side==='left'?'左':'右'}</dd></dl>
-  <div class="sec"><b>生成圖新增內容（B 版）</b>${esc(it.added)||'—'}</div>
-  <div class="sec"><b>A 版合成</b>合成區域占畫面 ${(it.mask*100).toFixed(1)}%；保留 ${it.kept} 處、因落在建築保護框內而剔除 ${it.dropped} 處（剔除處沿用原圖）。${it.aligned?'':'本張對位未達標準，A 版列待確認。'}</div>
-  <div class="sec"><b>建築細節複查（對照建築師原圖）</b>A 版：建築主體範圍內 ${(100-(it.aud.af||0)*100).toFixed(1)}% 的像素沿用原圖（原生解析度）。<br>B 版：${({consistent:'與原圖一致，僅有同材質的顆粒差異',minor:'形制一致，細部有差異',notable:'既有文字或構件與原圖不同'})[it.aud.v]||'—'}。${esc(it.aud.s)}${it.aud.n&&it.aud.n.length?ul(it.aud.n):''}</div>
-  <div class="sec"><b>B 版與原圖的建築差異（生成圖檢查）</b>${ul(it.changes)}</div>
-  <div class="sec"><b>檢查備註與待確認事項</b>${ul([...(it.issues||[]),...(it.aqc||[]),...(s.note?[s.note]:[])])}</div>
+  <div class="sec"><b>這一版新增了什麼</b>${it.none?'本張不新增：原圖已有足夠的人車，依這一版的規則沒有合規的新增物。A 版即建築師原圖的放大檔。':(esc(it.a.sum||it.added)||'—')}<br>人數：原圖既有 ${p.ex??'—'} 人；前一版 r1 新增 ${p.r1??'—'} 人；這一版上限 ${p.lim??'—'} 人、實際新增 ${p.act??'—'} 人。${it.pnote?'<br>'+esc(it.pnote):''}</div>
+  <div class="sec"><b>A 版建築保真</b>合成只取新增的物件（定位到 ${it.a.objs??'—'} 件；生成圖與原圖另有 ${Math.max(0,(it.a.pre||0)-(it.a.kept||0))} 處重繪差異，一律不採用、沿用原圖）。合成區域占畫面 ${(it.a.mask*100).toFixed(2)}%（${it.a.kept} 處）。合成區域以外與「原圖放大」逐像素比對：差異 ${it.a.neq??'—'} 個像素。建築保護框內的生成像素：${it.a.boxpx??'—'} 個${it.a.boxcut?`（原有 ${it.a.boxcut} 個落入框內，已清除並沿用原圖）`:''}。${it.aligned?'':'本張對位未達標準。'}</div>
+  <div class="sec"><b>A 版檢查備註與待確認事項</b>${ul([...(it.a.aqc||[]),...(it.st.A.note?[it.st.A.note]:[])])}</div>
+  <div class="sec"><b>B 參考版抽查（對照建築師原圖）</b>${it.b.aud?(({consistent:'與原圖一致，僅有同材質的顆粒差異',minor:'形制一致，細部有差異',notable:'既有文字、徽記或構件與原圖不同'})[it.b.v]||'—')+'。'+esc(it.b.s)+(it.b.n&&it.b.n.length?ul(it.b.n):''):'尚未複查。'}${it.b.aud&&it.st.B.note?'<div>'+esc(it.st.B.note)+'</div>':''}</div>
+  <div class="sec"><b>生成圖檢查列出的問題</b>${ul([...(it.issues||[]),...(it.b.changes||[]).map(x=>'B 建築差異：'+x)])}</div>
   <div class="sec"><b>年代依據</b>${esc(it.basis)}</div>
-  <div class="sec"><b>解析度</b>原圖 ${it.orig.join('×')} px；生成圖原生 ${it.gen.join('×')} px；印刷檔 ${it.out.join('×')} px（AI 放大）。<br>原生像素的有效解析度：印 15 cm 寬＝建築區 ${it.ppi['15'].A}／新增區 ${it.ppi['15'].B} ppi；20 cm＝${it.ppi['20'].A}／${it.ppi['20'].B} ppi；30 cm＝${it.ppi['30'].A}／${it.ppi['30'].B} ppi。</div>
-  <div class="sec"><b>檔案</b>雲端硬碟：${esc(it.cloud.A)}、${esc(it.cloud.B)}（CMYK・FOGRA39；A：長邊 ${it.cloudq.A[0]} px、JPEG 品質 ${it.cloudq.A[1]}、${it.cloudq.A[3]} MB；B：長邊 ${it.cloudq.B[0]} px、JPEG 品質 ${it.cloudq.B[1]}、${it.cloudq.B[3]} MB）。完整印刷檔 A ${it.mb.A} MB、B ${it.mb.B} MB。採用第 ${it.attempt} 次生成（共 ${it.attempts} 次）。</div>`;
+  <div class="sec"><b>解析度</b>原圖 ${it.orig.join('×')} px；印刷檔 ${it.out.join('×')} px（傳統內插放大，未使用 AI 放大）。<br>A 版建築區原生像素的有效解析度：印 15 cm 寬 ${it.ppi['15'].A} ppi、20 cm ${it.ppi['20'].A} ppi、30 cm ${it.ppi['30'].A} ppi；建議最大印寬 ${it.maxw['200']} cm（200 ppi）／${it.maxw['150']} cm（150 ppi）。${it.warn?'<br><b style="display:inline;color:var(--hold)">清晰度警示：印 20 cm 寬時低於 150 ppi，建議縮小印寬或提供更高解析度的原始檔。</b>':''}</div>
+  <div class="sec"><b>檔案</b>雲端硬碟：${esc(it.cloud.A)}（CMYK・FOGRA39 暫定；長邊 ${it.cloudq.A[0]} px、JPEG 品質 ${it.cloudq.A[1]}、${it.cloudq.A[3]} MB）；B 參考：${it.b.aud?esc(it.cloud.B):'未上傳'}。完整印刷檔 A ${it.mb.A} MB。採用第 ${it.attempt} 次生成（共 ${it.attempts} 次）。</div>`;
   $('#cp').onclick=()=>{navigator.clipboard.writeText(location.href).then(()=>{$('#cp').textContent='已複製';setTimeout(()=>$('#cp').textContent='複製本張連結',1500)})};
 }
 $('#dlg').addEventListener('close',()=>{if(location.hash)history.pushState('',document.title,location.pathname)});
-document.addEventListener('keydown',e=>{if(!$('#dlg').open||!cur)return;const idx=items.filter(x=>x.done),i=idx.indexOf(cur);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=idx[(i+(e.key==='ArrowRight'?1:-1)+idx.length)%idx.length];location.hash=`#${n.id}/${(ver==='M'||ver==='O'||ver==='D')?'A':ver}/${n.rev}`}});
+document.addEventListener('keydown',e=>{if(!$('#dlg').open||!cur)return;const idx=items.filter(x=>x.done),i=idx.indexOf(cur);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=idx[(i+(e.key==='ArrowRight'?1:-1)+idx.length)%idx.length];location.hash=`#${n.id}/${(SINGLE.includes(ver)?'A':ver)}/${n.rev}`}});
 </script>
 </body>
 </html>
