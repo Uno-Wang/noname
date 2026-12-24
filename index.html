@@ -77,7 +77,8 @@ footer{max-width:1280px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
     <ul>
       <li><b>A 建築保真版</b>：以建築師原圖為底，只合成新增的人、車與街道設施；合成區域以外的像素與原圖相同。</li>
       <li><b>B 整體重繪版</b>：整張由 Image 2 重繪，光影與質感一致；建築與原圖的差異逐條列在每張的說明欄。</li>
-      <li>點開任一張，可切換「原圖／A／B／A 合成區域」，並左右拖曳與原圖比對。</li>
+      <li>點開任一張，可切換「原圖／A／B／A 合成區域／建築局部比對」，並左右拖曳與原圖比對。</li>
+      <li>「建築局部比對」把每張建築上與原圖差異最大的 6 個位置放大並排，供逐處核對磚縫、窗格、雕飾與既有文字。</li>
       <li>回覆修改意見時，引用圖號與版本，例如 <code>H02-2/B/r1</code>；每張都有「複製連結」可直接貼到群組。</li>
       <li>標示 <span class="pill hold">待確認</span> 的版本尚有列出的問題，不列入可印刷成品。</li>
       <li>新增內容不含任何文字與旗幟；印刷用大檔另存於雲端硬碟「02.情境後製成品」資料夾，逐張規格見 <a href="清單.csv">清單.csv</a>。</li>
@@ -132,31 +133,32 @@ function render(){
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));if(!h){if($('#dlg').open)$('#dlg').close();return}
   const [id,v]=h.split('/');const it=items.find(x=>x.id===id&&x.done);if(!it)return;
-  cur=it;ver=['A','B','M','O'].includes(v)?v:'A';show();if(!$('#dlg').open)$('#dlg').showModal();
+  cur=it;ver=['A','B','M','O','D'].includes(v)?v:'A';show();if(!$('#dlg').open)$('#dlg').showModal();
 }
 function show(){
   const it=cur,vt=$('#vtop');vt.innerHTML='';
-  [['O','原圖'],['A','A 建築保真版'],['B','B 整體重繪版'],['M','A 合成區域']].forEach(([k,n])=>{const b=el('button','vbtn'+(ver===k?' on':''),n);b.onclick=()=>{location.hash=`#${it.id}/${k}/${it.rev}`};vt.append(b)});
+  [['O','原圖'],['A','A 建築保真版'],['B','B 整體重繪版'],['M','A 合成區域'],['D','建築局部比對']].forEach(([k,n])=>{const b=el('button','vbtn'+(ver===k?' on':''),n);b.onclick=()=>{location.hash=`#${it.id}/${k}/${it.rev}`};vt.append(b)});
   vt.append(el('span','sp'));
   const idx=items.filter(x=>x.done),i=idx.indexOf(it);
-  const nav=(t,d)=>{const b=el('button','vbtn',t);b.onclick=()=>{const n=idx[(i+d+idx.length)%idx.length];location.hash=`#${n.id}/${ver==='M'||ver==='O'?'A':ver}/${n.rev}`};return b};
+  const nav=(t,d)=>{const b=el('button','vbtn',t);b.onclick=()=>{const n=idx[(i+d+idx.length)%idx.length];location.hash=`#${n.id}/${(ver==='M'||ver==='O'||ver==='D')?'A':ver}/${n.rev}`};return b};
   vt.append(nav('← 上一張',-1),nav('下一張 →',1));const x=el('button','vbtn','關閉');x.onclick=()=>{history.pushState('',document.title,location.pathname);$('#dlg').close()};vt.append(x);
   const st=$('#stage');
   if(ver==='B'&&!it.aligned){st.innerHTML=`<img src="${img(it,'B')}" alt="${esc(it.name)} B 版"><span class="lab l">B 版（本張與原圖未對位，不提供拖曳比對）</span>`}
-  else if(ver==='O'||ver==='M'){st.innerHTML=`<img src="${img(it,ver)}" alt="${esc(it.name)} ${ver==='O'?'建築師原圖':'A 版合成區域標示'}"><span class="lab l">${ver==='O'?'建築師原圖':'亮區＝A 版合成進來的區域；藍框＝建築保護框'}</span>`}
+  else if(ver==='O'||ver==='M'||ver==='D'){const cap={O:'建築師原圖',M:'亮區＝A 版合成進來的區域；藍框＝建築保護框',D:'上排：原圖與 B 版，紅框為差異最大的位置；下排：各位置局部放大，左原圖、右 B 版'}[ver];st.innerHTML=`<img src="${img(it,ver)}" alt="${esc(it.name)} ${cap}"><span class="lab l">${cap}</span>`}
   else{st.innerHTML=`<img src="${img(it,ver)}" alt="${esc(it.name)} ${ver} 版"><img class="top" src="${img(it,'O')}" alt="${esc(it.name)} 建築師原圖"><div class="handle"></div><span class="lab l">${ver} 版</span><span class="lab r">原圖</span>`;st.style.setProperty('--cut',cut+'%');
     const mv=e=>{const r=st.getBoundingClientRect();cut=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));st.style.setProperty('--cut',cut+'%')};
     st.onpointerdown=e=>{st.setPointerCapture(e.pointerId);mv(e);st.onpointermove=mv};st.onpointerup=()=>{st.onpointermove=null}}
   const v2=ver==='B'?'B':'A',s=it.st[v2],conf={high:'高',medium:'中',low:'低'}[it.conf]+(it.lowb?'｜本棟設定年代待建築師確認':'');
   const pill=x=>`<span class="pill ${x.hold?'hold':x.final.includes('未複驗')?'mid':''}">${esc(x.final)}</span>`;
   const ul=a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<div>無</div>';
-  $('#side').innerHTML=`<h4>${esc(it.name)}</h4><div class="idline">${it.id}/${ver==='M'||ver==='O'?'A':ver}/${it.rev}　《${it.book}》第 ${it.no} 棟・第 ${it.seq}/${it.n} 張</div>
+  $('#side').innerHTML=`<h4>${esc(it.name)}</h4><div class="idline">${it.id}/${(ver==='M'||ver==='O'||ver==='D')?'A':ver}/${it.rev}　《${it.book}》第 ${it.no} 棟・第 ${it.seq}/${it.n} 張</div>
   <div>A 版 ${pill(it.st.A)}　B 版 ${pill(it.st.B)}</div>
   <button class="copy" id="cp">複製本張連結</button>
   <dl class="kv"><dt>設定年代</dt><dd>${it.era} 年（可成立區間 ${it.era_range}）</dd><dt>年代可信度</dt><dd>${conf}</dd><dt>地點</dt><dd>${esc(it.city)}・${esc(it.street)}</dd><dt>行車方向</dt><dd>靠${it.side==='left'?'左':'右'}</dd></dl>
   <div class="sec"><b>生成圖新增內容（B 版）</b>${esc(it.added)||'—'}</div>
   <div class="sec"><b>A 版合成</b>合成區域占畫面 ${(it.mask*100).toFixed(1)}%；保留 ${it.kept} 處、因落在建築保護框內而剔除 ${it.dropped} 處（剔除處沿用原圖）。${it.aligned?'':'本張對位未達標準，A 版列待確認。'}</div>
-  <div class="sec"><b>B 版與原圖的建築差異</b>${ul(it.changes)}</div>
+  <div class="sec"><b>建築細節複查（對照建築師原圖）</b>A 版：建築主體範圍內 ${(100-(it.aud.af||0)*100).toFixed(1)}% 的像素沿用原圖（原生解析度）。<br>B 版：${({consistent:'與原圖一致，僅有同材質的顆粒差異',minor:'形制一致，細部有差異',notable:'既有文字或構件與原圖不同'})[it.aud.v]||'—'}。${esc(it.aud.s)}${it.aud.n&&it.aud.n.length?ul(it.aud.n):''}</div>
+  <div class="sec"><b>B 版與原圖的建築差異（生成圖檢查）</b>${ul(it.changes)}</div>
   <div class="sec"><b>檢查備註與待確認事項</b>${ul([...(it.issues||[]),...(it.aqc||[]),...(s.note?[s.note]:[])])}</div>
   <div class="sec"><b>年代依據</b>${esc(it.basis)}</div>
   <div class="sec"><b>解析度</b>原圖 ${it.orig.join('×')} px；生成圖原生 ${it.gen.join('×')} px；印刷檔 ${it.out.join('×')} px（AI 放大）。<br>原生像素的有效解析度：印 15 cm 寬＝建築區 ${it.ppi['15'].A}／新增區 ${it.ppi['15'].B} ppi；20 cm＝${it.ppi['20'].A}／${it.ppi['20'].B} ppi；30 cm＝${it.ppi['30'].A}／${it.ppi['30'].B} ppi。</div>
@@ -164,7 +166,7 @@ function show(){
   $('#cp').onclick=()=>{navigator.clipboard.writeText(location.href).then(()=>{$('#cp').textContent='已複製';setTimeout(()=>$('#cp').textContent='複製本張連結',1500)})};
 }
 $('#dlg').addEventListener('close',()=>{if(location.hash)history.pushState('',document.title,location.pathname)});
-document.addEventListener('keydown',e=>{if(!$('#dlg').open||!cur)return;const idx=items.filter(x=>x.done),i=idx.indexOf(cur);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=idx[(i+(e.key==='ArrowRight'?1:-1)+idx.length)%idx.length];location.hash=`#${n.id}/${ver==='M'||ver==='O'?'A':ver}/${n.rev}`}});
+document.addEventListener('keydown',e=>{if(!$('#dlg').open||!cur)return;const idx=items.filter(x=>x.done),i=idx.indexOf(cur);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=idx[(i+(e.key==='ArrowRight'?1:-1)+idx.length)%idx.length];location.hash=`#${n.id}/${(ver==='M'||ver==='O'||ver==='D')?'A':ver}/${n.rev}`}});
 </script>
 </body>
 </html>
