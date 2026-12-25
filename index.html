@@ -79,6 +79,7 @@ footer{max-width:1280px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
       <li><b>A 建築保真版（主線）</b>：以建築師原圖為底，只合成新增的人與車具本身（先定位每一件新增物，生成圖其他地方的重繪差異一律不採用）。合成區域以外是原圖的傳統放大（Lanczos 內插加輕度銳化），程式逐像素驗證；合成區域逐張公開在「A 合成區域」。</li>
       <li><b>建築局部比對</b>：每張取建築上細節最密的 6 處，把原圖像素與 A 印刷檔以印刷尺寸並排，供核對磚縫、窗格、雕飾與既有文字。</li>
       <li><b>B 參考版</b>：整張由 Image 2 重繪，光影一致，但建築細節與原圖有差異；每張附抽查結果（差異最大的 6 處放大比對與整張判讀，不是逐構件窮舉）。</li>
+      <li><b>12/25 更新</b>：全書原本有大量圖片以「一輛停放的腳踏車」作襯托，為避免整本書重複，其中一部分依地點與年代改成停靠的人力車、手拉板車、汽車或遠處一名行人；前一天列為待確認的幾張也已重做。更新過的圖在圖號旁標示 r3，可用「與 12/24 版比較」拖曳對照。</li>
       <li><b>與前一版比較</b>：可左右拖曳比對 r2 與 r1 的 A 版。完整的 r1 在 <a href="r1.html">r1 檢視頁</a>。</li>
       <li>回覆修改意見時，引用圖號、版本與局部編號，例如 <code>H02-1/A/r2 局部 #3</code>；編號以外的位置以「方位＋構件名」描述或附截圖。每張都有「複製連結」可直接貼到群組。</li>
       <li>標示 <span class="pill hold">待確認</span> 的版本尚有列出的問題，不列入可印刷成品。逐張規格見 <a href="清單.csv">清單.csv</a>；印刷用檔案在雲端硬碟「03.情境後製成品 r2 建築優先版」資料夾。</li>
@@ -103,7 +104,7 @@ footer{max-width:1280px;margin:auto;padding:0 20px 40px;color:var(--mut);font-si
 const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 let D,items=[],flt={book:'全部',st:'全部',q:''},cur=null,ver='A',cut=50;
-const img=(it,t)=>t==='O'?`img/${it.id}_O_r1.jpg`:t==='R'?`img/${it.id}_A_r1.jpg`:`img/${it.id}_${t}_${it.rev}.jpg`;
+const img=(it,t)=>t==='O'?`img/${it.id}_O_r1.jpg`:t==='R'?`img/${it.id}_A_r1.jpg`:t==='P'?`img/${it.id}_A_${it.prev}.jpg`:`img/${it.id}_${t}_${it.rev}.jpg`;
 const SINGLE=['M','O','D','E'];
 const held=it=>it.done&&it.st.A.hold;
 fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{D=d;const BO={'環島遺踪':0,'轉角風情':1};items=d.items.slice().sort((a,b)=>(BO[a.book]-BO[b.book])||a.no-b.no||a.seq-b.seq);init()});
@@ -125,7 +126,7 @@ function render(){
     const k=it.book+it.no;
     if(k!==key){key=k;bl=el('section','bl');bl.append(el('h3',null,`${String(it.no).padStart(2,'0')}　${esc(it.name)}<small>${it.id.split('-')[0]}</small>`));const g=el('div','grid');bl.append(g);m.append(bl)}
     const c=el('button','card');
-    if(it.done){c.innerHTML=`<img loading="lazy" src="${img(it,'t')}" alt="${esc(it.name)} ${it.id} A 版縮圖"><span class="tag ${held(it)?'hold':''}">${held(it)?'待確認':it.none?'不新增':'完成'}</span><div class="cap"><span>${it.id}</span><span>${it.era} 年</span></div>`;c.onclick=()=>{location.hash=`#${it.id}/A/${it.rev}`}}
+    if(it.done){c.innerHTML=`<img loading="lazy" src="${img(it,'t')}" alt="${esc(it.name)} ${it.id} A 版縮圖"><span class="tag ${held(it)?'hold':''}">${held(it)?'待確認':it.none?'不新增':'完成'}</span><div class="cap"><span>${it.id}${it.prev?' · r3':''}</span><span>${it.era} 年</span></div>`;c.onclick=()=>{location.hash=`#${it.id}/A/${it.rev}`}}
     else{c.innerHTML=`<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><span class="tag todo">未完成</span><div class="cap"><span>${it.id}</span><span></span></div>`;c.disabled=true}
     bl.querySelector('.grid').append(c);
   });
@@ -135,11 +136,11 @@ function route(){
   const h=decodeURIComponent(location.hash.slice(1));if(!h){if($('#dlg').open)$('#dlg').close();return}
   const [id,v,rv]=h.split('/');if(rv==='r1'){location.replace('r1.html#'+h);return}
   const it=items.find(x=>x.id===id&&x.done);if(!it)return;
-  cur=it;ver=['A','B','M','O','D','E','R'].includes(v)?v:'A';show();if(!$('#dlg').open)$('#dlg').showModal();
+  cur=it;ver=['A','B','M','O','D','E','R','P'].includes(v)?v:'A';if(ver==='P'&&!it.prev)ver='A';show();if(!$('#dlg').open)$('#dlg').showModal();
 }
 function show(){
   const it=cur,vt=$('#vtop');vt.innerHTML='';
-  [['O','原圖'],['A','A 建築保真版'],['R','與前一版 r1 比較'],['M','A 合成區域'],['D','建築局部比對'],['B','B 參考版'],['E','B 建築抽查']].forEach(([k,n])=>{const b=el('button','vbtn'+(ver===k?' on':''),n);b.onclick=()=>{location.hash=`#${it.id}/${k}/${it.rev}`};vt.append(b)});
+  [['O','原圖'],['A','A 建築保真版'],...(it.prev?[['P','與 12/24 版比較']]:[]),['R','與 r1 比較'],['M','A 合成區域'],['D','建築局部比對'],['B','B 參考版'],['E','B 建築抽查']].forEach(([k,n])=>{const b=el('button','vbtn'+(ver===k?' on':''),n);b.onclick=()=>{location.hash=`#${it.id}/${k}/${it.rev}`};vt.append(b)});
   vt.append(el('span','sp'));
   const idx=items.filter(x=>x.done),i=idx.indexOf(it);
   const nav=(t,d)=>{const b=el('button','vbtn',t);b.onclick=()=>{const n=idx[(i+d+idx.length)%idx.length];location.hash=`#${n.id}/${(SINGLE.includes(ver)?'A':ver)}/${n.rev}`};return b};
@@ -151,13 +152,14 @@ function show(){
   st.onpointerdown=null;st.onpointermove=null;
   if(ver==='B'&&!it.aligned){st.innerHTML=`<img src="${img(it,'B')}" alt="${esc(it.name)} B 參考版"><span class="lab l">B 參考版（本張與原圖未對位，不提供拖曳比對）</span>`}
   else if(SINGLE.includes(ver)){const cap={O:'建築師原圖',M:'亮區＝A 版合成進來的區域；藍框＝建築保護框（框內一律沿用原圖）',D:'上：A 版全圖，紅框為建築上細節最密的 6 處；下：各處以印刷尺寸放大，左為原圖像素、右為 A 印刷檔',E:'B 參考版抽查。上排：原圖與 B，紅框為差異最大的位置；下排：各位置局部放大，左原圖、右 B'}[ver];st.innerHTML=`<img src="${img(it,ver)}" alt="${esc(it.name)} ${cap}"><span class="lab l">${cap}</span>`}
-  else if(ver==='R'){sld(img(it,'A'),img(it,'R'),'r2 A 版','r1 A 版（前一版）')}
+  else if(ver==='R'){sld(img(it,'A'),img(it,'R'),'目前 A 版','r1 A 版（人物較多的第一版）')}
+  else if(ver==='P'){sld(img(it,'A'),img(it,'P'),'目前 A 版（12/25 更新）','12/24 的 A 版')}
   else{sld(img(it,ver),img(it,'O'),ver==='A'?'A 版':'B 參考版','原圖')}
   const vv=(ver==='B'||ver==='E')?'B':'A',conf={high:'高',medium:'中',low:'低'}[it.conf]+(it.lowb?'｜本棟設定年代待建築師確認':'');
   const pill=x=>`<span class="pill ${x.hold?'hold':''}">${esc(x.final)}</span>`;
   const ul=a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<div>無</div>';
   const p=it.ppl;
-  $('#side').innerHTML=`<h4>${esc(it.name)}</h4><div class="idline">${it.id}/${vv}/${it.rev}　《${it.book}》第 ${it.no} 棟・第 ${it.seq}/${it.n} 張</div>
+  $('#side').innerHTML=`<h4>${esc(it.name)}</h4><div class="idline">${it.id}/${vv}/${it.rev}${it.prev?'（12/25 更新）':''}　《${it.book}》第 ${it.no} 棟・第 ${it.seq}/${it.n} 張</div>
   <div>A 版 ${pill(it.st.A)}　B ${pill(it.st.B)}</div>
   <button class="copy" id="cp">複製本張連結</button>
   <dl class="kv"><dt>設定年代</dt><dd>${it.era} 年（可成立區間 ${it.era_range}）</dd><dt>年代可信度</dt><dd>${conf}</dd><dt>地點</dt><dd>${esc(it.city)}・${esc(it.street)}</dd><dt>行車方向</dt><dd>靠${it.side==='left'?'左':'右'}</dd></dl>
