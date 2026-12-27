@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第二批 50 棟・81 張 第一版圖稿</title>
+<style>
+:root{--ink:#22262b;--mute:#6a727c;--line:#dfe3e8;--bg:#f6f4ef;--card:#fff;--ok:#2d7a4b;--fix:#b4541a;--acc:#7a4a22}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{padding:28px 20px 12px;max-width:1280px;margin:0 auto}
+h1{font-size:1.5rem;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 12px;max-width:60em}
+.note{background:#fff7e6;border:1px solid #ecd9a8;border-radius:8px;padding:10px 14px;max-width:60em;font-size:.93rem}
+.bar{position:sticky;top:0;z-index:5;background:rgba(246,244,239,.96);border-bottom:1px solid var(--line)}
+.bar div{max-width:1280px;margin:0 auto;padding:8px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button.f{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:.9rem;cursor:pointer;color:var(--ink)}
+button.f[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button.f:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cnt{margin-left:auto;color:var(--mute);font-size:.88rem;font-variant-numeric:tabular-nums}
+main{max-width:1280px;margin:0 auto;padding:16px 20px 60px}
+section.b{margin:0 0 30px}
+section.b h2{font-size:1.15rem;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+section.b h2 small{font-weight:400;color:var(--mute);font-size:.85rem;margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+figure a.im{display:block;background:#e9e6df}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 12px 12px}
+.t{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.id{font-variant-numeric:tabular-nums;font-weight:700}
+.yr{color:var(--acc);font-weight:600}
+.tag{font-size:.78rem;border-radius:4px;padding:1px 7px;border:1px solid var(--line);color:var(--mute)}
+.tag.ok{color:var(--ok);border-color:#b9dcc7}.tag.fix{color:var(--fix);border-color:#ecc7ad}
+.what{margin:4px 0 6px;font-size:.93rem}
+details{border-top:1px solid var(--line);margin-top:8px;padding-top:6px;font-size:.88rem}
+summary{cursor:pointer;color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin-top:6px}
+td,th{border-top:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);white-space:nowrap}
+ul{margin:6px 0 0;padding-left:1.2em}
+.fixl{color:var(--fix)}
+footer{max-width:1280px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font-size:.88rem}
+</style>
+</head>
+<body>
+<header>
+<h1>第二批 50 棟・81 張　第一版圖稿</h1>
+<p class="nav" style="margin:0 0 8px;font-size:.92rem"><a href="../b1/">→ 第一批 27 棟・53 張</a></p>
+<p class="lead">以大稻埕為核心的歷史建築與地景，依查證紀錄重新繪製。已消失的畫當時樣貌，延續到今天的畫各個演變階段，沒有照片的依文字、地圖與同類建築推定重建。2026-12-27 製作。</p>
+<p class="note">這是供建築師審定用的第一版，全部屬於「依史料推想」：圖是依文字規格繪成，尚未逐張對照老照片與圖面原件。每張圖下方的依據表列出哪些部分有照片可對照、哪些依文字、哪些是參照同類建築推定。「今日」各圖請以現地照片核對。</p>
+</header>
+<div class="bar"><div id="filters"></div></div>
+<main id="main"></main>
+<footer>規格檢查「通過」只代表圖面符合文字規格，不代表已與史料原件比對無誤。完整清單見 <a href="清單.csv">清單.csv</a>。</footer>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let DATA=[],cur='全部';
+const F=['全部','當時樣貌','演變階段','推定重建','待修'];
+function draw(){
+  const fb=document.getElementById('filters');
+  const show=DATA.filter(x=>cur==='全部'||(cur==='待修'?!x.pass:x.type===cur));
+  fb.innerHTML=F.map(f=>`<button class="f" aria-pressed="${f===cur}" data-f="${f}">${f}</button>`).join('')+`<span class="cnt">${show.length} / ${DATA.length} 張</span>`;
+  fb.querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.f;draw()});
+  const groups=[];const idx={};
+  show.forEach(x=>{if(!(x.bid in idx)){idx[x.bid]=groups.length;groups.push({bid:x.bid,name:x.name,type:x.type,items:[]})}groups[idx[x.bid]].items.push(x)});
+  document.getElementById('main').innerHTML=groups.map(g=>`<section class="b"><h2>${esc(g.bid)}　${esc(g.name)}<small>${esc(g.type)}・${g.items.length} 張</small></h2><div class="grid">`+g.items.map(x=>`
+<figure><a class="im" href="img/${x.id}.jpg" target="_blank" rel="noopener"><img loading="lazy" src="t/${x.id}.jpg" width="${x.w}" height="${x.h}" alt="${esc(x.name)}，${esc(x.year)}：${esc(x.what)}"></a>
+<figcaption><div class="t"><span class="id">${x.id}</span><span class="yr">${esc(x.year)}</span><span class="tag ${x.pass?'ok':'fix'}">${x.pass?'規格檢查通過':'待修'}</span></div>
+<p class="what">${esc(x.what)}</p>
+${x.issues.length?`<ul class="fixl">${x.issues.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}
+<details><summary>依據表（${x.evidence.length} 項）</summary><table><tr><th>部分</th><th>依據</th><th>出處</th></tr>${x.evidence.map(e=>`<tr><td>${esc(e.part)}</td><td>${esc(e.basis)}</td><td>${esc(e.source)}</td></tr>`).join('')}</table></details>
+<details><summary>推定與未確認（${x.uncertain.length} 項）</summary><ul>${x.uncertain.map(u=>`<li>${esc(u)}</li>`).join('')}</ul></details>
+</figcaption></figure>`).join('')+`</div></section>`).join('');
+}
+fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;draw()});
+</script>
+</body>
+</html>
