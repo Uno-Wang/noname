@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台北城建築｜歷史建築復原圖</title>
+<style>
+:root{--ink:#22262b;--mute:#69717b;--line:#dfdad0;--bg:#f6f4ef;--card:#fff;--ok:#2d7a4b;--fix:#b4541a;--acc:#7a4a22}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{padding:26px 20px 12px;max-width:1280px;margin:0 auto}
+.crumb{font-size:.9rem;margin-bottom:6px}
+a{color:var(--acc)}
+h1{font-size:1.7rem;margin:0 0 6px;letter-spacing:.03em}
+.lead{color:var(--mute);margin:0 0 10px;max-width:60em}
+.note{background:#fff7e6;border:1px solid #ecd9a8;border-radius:8px;padding:9px 14px;max-width:60em;font-size:.92rem;margin:0}
+.bar{position:sticky;top:0;z-index:5;background:rgba(246,244,239,.96);border-bottom:1px solid var(--line)}
+.bar>div{max-width:1280px;margin:0 auto;padding:8px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button.f{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font:inherit;font-size:.9rem;cursor:pointer;color:var(--ink)}
+button.f[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button.f:focus-visible,a:focus-visible,summary:focus-visible,label:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.sep{color:var(--line)}
+label.sw{margin-left:auto;font-size:.88rem;color:var(--mute);display:flex;gap:6px;align-items:center;cursor:pointer}
+.cnt{color:var(--mute);font-size:.88rem;font-variant-numeric:tabular-nums}
+main{max-width:1280px;margin:0 auto;padding:10px 20px 60px}
+h2.ring{font-size:1.25rem;margin:26px 0 4px;color:var(--acc)}
+h2.ring small{font-weight:400;color:var(--mute);font-size:.88rem;margin-left:8px}
+section.b{margin:14px 0 26px}
+section.b h3{font-size:1.08rem;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+section.b h3 small{font-weight:400;color:var(--mute);font-size:.85rem;margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure a.im{display:block;background:#e9e6df}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 12px 12px}
+.t{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.yr{color:var(--acc);font-weight:700}
+.id{color:var(--mute);font-size:.8rem;font-variant-numeric:tabular-nums}
+.tag{font-size:.78rem;border-radius:4px;padding:1px 7px;border:1px solid var(--line);color:var(--mute)}
+.tag.ok{color:var(--ok);border-color:#b9dcc7}.tag.fix{color:var(--fix);border-color:#ecc7ad}
+.what{margin:4px 0 0;font-size:.94rem}
+.rev{display:none}
+body.review .rev{display:block}
+body.review span.rev{display:inline}
+details{border-top:1px solid var(--line);margin-top:8px;padding-top:6px;font-size:.88rem}
+summary{cursor:pointer;color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin-top:6px}
+td,th{border-top:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);white-space:nowrap}
+ul{margin:6px 0 0;padding-left:1.2em}
+.fixl{color:var(--fix);font-size:.88rem}
+footer{max-width:1280px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font-size:.88rem}
+</style>
+</head>
+<body>
+<header>
+<div class="crumb"><a href="../">← 首頁</a></div>
+<h1>台北城建築</h1>
+<p class="lead">以大稻埕為核心，往大同區、舊台北城、艋舺與西門、台北各區與淡水河對岸展開，共 77 棟、134 張。已消失的建築畫它當時的樣貌；一代換一代延續到今天的，畫出各個演變階段；沒有留下照片的，彙整文字、地圖與同類建築後推定重建。</p>
+<p class="note">各圖為依史料推想的復原圖稿。</p>
+<p class="note" style="background:#fff;border-color:var(--line);margin-top:8px">建築師《轉角風情》的台北街口建築復原圖（11 棟・21 張，已加上當年街景情境）：<a href="../taiwan50.html?book=%E8%BD%89%E8%A7%92%E9%A2%A8%E6%83%85">前往瀏覽 →</a></p>
+</header>
+<div class="bar"><div id="filters"></div></div>
+<main id="main"></main>
+<footer>逐張的繪製依據與審圖紀錄可開啟上方「顯示審圖資訊」。</footer>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RING={D:'大稻埕',T:'大同區',C:'舊台北城',M:'艋舺與西門',P:'台北各區',R:'淡水河對岸'};
+const RO='DTCMPR';
+let DATA=[],ring='全部',typ='全部',review=new URLSearchParams(location.search).has('review');
+function draw(){
+  document.body.classList.toggle('review',review);
+  const fb=document.getElementById('filters');
+  const show=DATA.filter(x=>(ring==='全部'||x.id[0]===ring)&&(typ==='全部'||x.type===typ));
+  const nb=new Set(show.map(x=>x.bid)).size;
+  fb.innerHTML=['全部',...RO].map(r=>`<button class="f" aria-pressed="${r===ring}" data-r="${r}">${r==='全部'?'全部':RING[r]}</button>`).join('')
+    +`<span class="sep">｜</span>`+['全部','當時樣貌','演變階段','推定重建'].map(t=>`<button class="f" aria-pressed="${t===typ}" data-t="${t}">${t==='全部'?'全部畫法':t}</button>`).join('')
+    +`<span class="cnt">${nb} 棟・${show.length} 張</span><label class="sw"><input type="checkbox" id="sw" ${review?'checked':''}>顯示審圖資訊</label>`;
+  fb.querySelectorAll('button[data-r]').forEach(b=>b.onclick=()=>{ring=b.dataset.r;draw()});
+  fb.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{typ=b.dataset.t;draw()});
+  document.getElementById('sw').onchange=e=>{review=e.target.checked;document.body.classList.toggle('review',review)};
+  let html='';
+  for(const r of RO){
+    const rs=show.filter(x=>x.id[0]===r); if(!rs.length)continue;
+    const groups=[];const idx={};
+    rs.forEach(x=>{if(!(x.bid in idx)){idx[x.bid]=groups.length;groups.push({bid:x.bid,name:x.name,type:x.type,items:[]})}groups[idx[x.bid]].items.push(x)});
+    html+=`<h2 class="ring">${RING[r]}<small>${groups.length} 棟・${rs.length} 張</small></h2>`;
+    html+=groups.map(g=>`<section class="b"><h3>${esc(g.name)}<small>${esc(g.type)}${g.items.length>1?'・'+g.items.length+' 張':''}</small></h3><div class="grid">`+g.items.map(x=>`
+<figure><a class="im" href="../${x.batch}/img/${x.id}.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../${x.batch}/t/${x.id}.jpg" width="${x.w}" height="${x.h}" alt="${esc(x.name)}，${esc(x.year)}：${esc(x.what)}"></a>
+<figcaption><div class="t"><span class="yr">${esc(x.year)}</span><span class="id rev">${x.id}</span><span class="tag rev ${x.pass?'ok':'fix'}">${x.pass?'規格檢查通過':'待修'}</span></div>
+<p class="what">${esc(x.what)}</p>
+<div class="rev">${x.issues.length?`<ul class="fixl">${x.issues.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}
+<details><summary>依據表（${x.evidence.length} 項）</summary><table><tr><th>部分</th><th>依據</th><th>出處</th></tr>${x.evidence.map(e=>`<tr><td>${esc(e.part)}</td><td>${esc(e.basis)}</td><td>${esc(e.source)}</td></tr>`).join('')}</table></details>
+<details><summary>推定與未確認（${x.uncertain.length} 項）</summary><ul>${x.uncertain.map(u=>`<li>${esc(u)}</li>`).join('')}</ul></details></div>
+</figcaption></figure>`).join('')+`</div></section>`).join('');
+  }
+  document.getElementById('main').innerHTML=html;
+}
+Promise.all(['b1','b2'].map(b=>fetch('../'+b+'/data.json').then(r=>r.json()).then(d=>d.map(x=>({...x,batch:b}))))).then(a=>{
+  DATA=a.flat().sort((x,y)=>RO.indexOf(x.id[0])-RO.indexOf(y.id[0])||x.id.localeCompare(y.id,'en',{numeric:true}));draw()});
+</script>
+</body>
+</html>
