@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台北城建築｜史料重查卷宗</title>
+<style>
+:root{--ink:#22262b;--mute:#69717b;--line:#dfdad0;--bg:#f6f4ef;--card:#fff;--acc:#7a4a22;--ok:#2d7a4b;--bad:#a23b2a;--warn:#9a6a12}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+header,main,footer{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding-top:26px}
+a{color:var(--acc)}
+h1{font-size:1.7rem;margin:6px 0 8px}
+h2{font-size:1.3rem;margin:38px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line);color:var(--acc)}
+h3{font-size:1.08rem;margin:26px 0 8px}
+p{margin:8px 0}
+.lead{color:var(--mute);max-width:52em}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.kpi b{display:block;font-size:1.5rem;color:var(--acc);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#efeae0;white-space:nowrap}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.warn{color:var(--warn);font-weight:600}
+figure{margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:9px 13px;font-size:.9rem;color:var(--mute)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.pair{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:.8rem;border:1px solid var(--line);border-radius:4px;padding:0 7px;margin-right:4px;background:#fff}
+code{background:#eee9df;padding:0 4px;border-radius:3px;font-size:.9em}
+footer{padding-bottom:50px;color:var(--mute);font-size:.88rem;margin-top:30px}
+ul{margin:6px 0;padding-left:1.3em}
+</style>
+</head>
+<body>
+<header>
+<div style="font-size:.9rem"><a href="../">← 首頁</a>　<a href="../taipei/">台北城建築</a></div>
+<h1>史料重查卷宗</h1>
+<p class="lead">「台北城建築」第一版圖稿的查證不合格，正依永樂座一案的做法重做：Claude 與 GPT-6.3 Astra 各自獨立查原始影像與當時文件，互相核對對方的引用，判讀不同處並列，查不到的寫查不到。本頁是進行中的紀錄，2026-12-28 更新。</p>
+</header>
+<main>
+
+<h2>一、第一版查證哪裡不合格</h2>
+<p>把第一版 102 節查證筆記引用的 397 個網址逐一歸類：</p>
+<div class="kpi">
+<div><b>40</b>典藏機構（10%）</div>
+<div><b>73</b>學術與政府（18%）</div>
+<div><b>104</b>維基（26%）</div>
+<div><b>180</b>媒體、部落格與其他（45%）</div>
+</div>
+<ul>
+<li>已畫的 77 棟中，53 棟的筆記沒有引用任何典藏機構的資料。</li>
+<li>圖是由文字規格生成的，沒有與任何老照片比對；先前的「通過」只代表圖符合文字規格。</li>
+<li>永樂座一節沒有承接先前已查到的 1957 年新聞片與門牌番地。</li>
+</ul>
+
+<h2>二、這次的標準與分工</h2>
+<div class="box">
+<p><b>研究規範</b>經 Astra 五輪對抗（每輪 14 至 18 條嚴重或重大質疑，全部採納或部分採納），第五輪仍未收斂，依約定停在第五輪；最後一輪的修訂 Astra 尚未再驗。全文與逐輪紀錄：<a href="raw/研究規範.md">研究規範</a>、<a href="raw/規範對抗紀錄.md">對抗紀錄</a>。</p>
+<p>核心三條：結論要落在親自看到的原始影像或當時文件上；兩個模型意見一致不算獨立來源；沒有證據的構件不畫。</p>
+</div>
+<div class="tw"><table>
+<tr><th></th><th>Claude</th><th>GPT-6.3 Astra</th></tr>
+<tr><th>獨立階段</th><td>下載並判讀原始影像（日本國會圖書館影像、Internet Archive 掃描頁）；日文全文檢索；西文原書全文</td><td>每棟一次獨立檢索（推理強度 high、即時網路搜尋）；據其紀錄，六館街 266 組查詢、火車票房 194 次；拆分建築實體、查核通說</td></tr>
+<tr><th>互驗階段</th><td>開啟 Astra 的關鍵引用核對</td><td>開啟 Claude 的每筆來源核對；自己判讀同一批影像；逐條攻擊 Claude 的判斷</td></tr>
+<tr><th>限制</th><td>付費報紙資料庫讀不到；維基共享資源的圖檔這次被限流</td><td>執行環境不能下載影像，無法自己取得原圖，所以它的獨立卷宗沒有任何 A 級影像證據</td></tr>
+</table></div>
+<p>原始產出原樣存檔：<a href="raw/astra_D01.md">Astra 永樂座</a>、<a href="raw/astra_D02.md">Astra 火車票房</a>、<a href="raw/astra_D03.md">Astra 臺北橋</a>、<a href="raw/astra_D10.md">Astra 六館街</a>、<a href="raw/astra_verify_riverfront.md">Astra 互驗報告</a>、<a href="raw/claude_notes_riverfront.md">Claude 獨立階段筆記</a>。</p>
+
+<h2>三、第一組：清末大稻埕河岸</h2>
+<p>涵蓋五張舊圖稿：臺北橋第 1 張（清末木橋）、河岸第 1 張、洋行街、六館街、清代火車票房。</p>
+
+<h3>3.1 找到的原始影像</h3>
+<figure><img src="img/e1_1895_river.jpg" alt="1895 年 9 月 16 日拍攝的大稻埕淡水河岸，右為岸邊房屋與道路，遠處為橫跨河面的低平木橋">
+<figcaption><b>證據 1</b>　《台湾諸景写真帖》第 1 冊，陸地測量部，1896 年刊；日本國立國會圖書館數位典藏 pid 773768，コマ15。圖說：「臺灣嶋台北淡水河畔（右岸ナリ）居留地及鐵道橋一部之光景」，明治二十八年九月十六日撮影。Claude 取得原掃描判讀，Astra 以同一張圖獨立判讀。</figcaption></figure>
+<div class="pair">
+<figure><img src="img/e2_1895_bridge.jpg" alt="同一張照片中橋的放大：低平橋面架在密集的木樁排架上"><figcaption><b>證據 1 局部</b>　遠處的鐵道木橋。</figcaption></figure>
+<figure><img src="img/e3_1895_houses.jpg" alt="同一張照片中岸邊房屋的放大：單層瓦頂房屋、亂石護岸、帶篷小船與桅上旗幟"><figcaption><b>證據 1 局部</b>　岸邊房屋、護岸與船。</figcaption></figure>
+</div>
+<div class="pair">
+<figure><img src="img/e4_upper_bund_r.jpg" alt="自河面看大稻埕上段河岸：成排二層洋樓、護岸牆與登岸階梯"><figcaption><b>證據 2</b>　Davidson《The Island of Formosa》(1903) 圖版「The Upper Bund of Daitotei」右半。Internet Archive <code>islandofformosap00davi</code>。攝製年不詳，不晚於 1903。</figcaption></figure>
+<figure><img src="img/e5_upper_bund_l.jpg" alt="同一圖版左半：低矮大屋面的房舍與一棟二層樓"><figcaption><b>證據 2</b>　同圖左半。</figcaption></figure>
+</div>
+<div class="pair">
+<figure><img src="img/e6_lower_bund.jpg" alt="沿河道路、停泊的小汽船與舢舨，遠處河上有一道低平長橋"><figcaption><b>證據 3</b>　同書圖版「On the lower bund, Daitotei」。</figcaption></figure>
+<figure><img src="img/e7_fischer_bund.jpg" alt="寬大的石砌登岸階梯、河面小船與遠山"><figcaption><b>證據 4</b>　Adolf Fischer《Streifzüge durch Formosa》(1900) 圖版「Bund von Twatutia」。Internet Archive。不晚於 1900。</figcaption></figure>
+</div>
+<figure><img src="img/e8_1895_railstreet.jpg" alt="鐵軌沿著街道穿過兩側房屋之間"><figcaption><b>證據 5</b>　同證據 1 的寫真帖コマ23。圖說：「臺灣嶋台北北門外大稻埕ヲ横斷スル鐵道兼通行路ノ狀況」，明治二十八年九月二十日撮影。</figcaption></figure>
+
+<h3>3.2 清代淡水河鐵道橋（1889–1897）</h3>
+<div class="tw"><table>
+<tr><th>命題</th><th>依據</th><th>判定</th></tr>
+<tr><td>1889 年建成，廣東包商承造</td><td>Davidson 1903（親歷者著作）；《臺灣鐵道史》上（1910–11 年刊）コマ28 記光緒 15 年 8 月成；Astra 另核 Clark 編《Formosa》(1896)</td><td class="ok">確認年份；月份與「竣工／開放」的區別未解</td></tr>
+<tr><td>一般橋段是低平、多跨的木樁排架橋，沒有上部桁架</td><td>證據 1（Claude、Astra 各自判讀一致）；鐵道史コマ97 技師新元鹿之助記：跨度 20 至 30 呎不等，各橋腳另有分水支柱；コマ155 修橋紀錄提到橋杭、角材、筋違、方杖</td><td class="ok">成立。Astra 補充：跨度不等距；「貼近水面」只是該日照片的相對印象</td></tr>
+<tr><td>北岸有一段鐵製旋開橋</td><td>Davidson；鐵道史コマ91（1895 年接收實查：「回轉鐵橋及木橋」）；コマ97；コマ154（1895-10-01 起每日定時開閉）</td><td class="ok">確認</td></tr>
+<tr><td>旋開橋的形式</td><td>コマ97：旋開部分 80 呎，中央有樞軸，有效跨度 30 呎，東橋臺有齒條與小齒輪，人力開閉，「するーぷれーとがーだー」（下承式板梁）、梯形。Davidson：石墩、淨寬 23 呎</td><td class="warn">單一來源（技師記述，Astra 找到、Claude 已開頁核對相符）。23 呎與 30 呎的量測基準不明，不換算、不取平均</td></tr>
+<tr><td>全長</td><td>Davidson 1,498 呎；鐵道史コマ35 的 1,498 呎是明載譯抄 Davidson（コマ32），不算獨立；コマ28「1,470 餘呎」；コマ97「1,475 呎」；コマ87 試運轉紀錄的夾註可讀為 1,493 呎（OCR，待對照頁面）</td><td class="warn">分歧並列。Astra 指出コマ28 可能概括自コマ97，目前只能說有兩種敘述傳統</td></tr>
+<tr><td>橋上有軌、火車通行</td><td>コマ87：1895-06-29 試運轉列車通過；コマ155：1897-08-09「橋梁ハ軌道ト共ニ…流失」。コマ37 另一段譯抄稱 1889 年底只供人馬通行；Astra 查到可能的英文底本（Clark 1896）寫的是「亦供步行」</td><td class="ok">1895–1897 年通行火車成立；1889 年底的狀態未解</td></tr>
+<tr><td>木材與表面</td><td>コマ97：多為紅樫類，稱自暹羅一帶輸入，「全面こーるたー」（煤焦油）防腐；橋的一側必附人行道</td><td class="warn">單一來源。這是目前唯一的色彩依據：深色焦油木</td></tr>
+<tr><td>毀壞</td><td>コマ155：1895-09-05 洪水沖走五座橋腳，09-16 重新打樁完成，09-24 修復；1897-08-09 夜斷為三四段流失，翌年洪水全失</td><td class="ok">確認。證據 1 正好攝於 1895-09-16，是災後搶修中的橋</td></tr>
+</table></div>
+<p><b>舊圖稿（臺北橋第 1 張）核對</b>：橋畫得太高（<span class="bad">與證據 1 不符</span>）；全橋有欄杆（<span class="warn">無證據</span>）；近端畫成一段鐵桁梁、沒有中央樞軸墩（<span class="bad">與コマ97 不符</span>）；木料畫成原木色（<span class="bad">與焦油防腐的記載不符</span>）。處置：重畫。旋開橋的細部在取得 1892 年英國《Engineering》圖版與鐵道史コマ93 橋梁表之前，只畫到「北岸一段低矮的下承式板梁」為止。</p>
+
+<h3>3.3 河岸與臨河洋行</h3>
+<div class="tw"><table>
+<tr><th>命題</th><th>依據</th><th>判定</th></tr>
+<tr><td>1895 年前後的河岸是砌石護岸與登岸石階，船直接靠岸、用跳板</td><td>證據 1、2、3、4；Davidson 記 1898 年洪水「Every sea wall along the river front had been destroyed」</td><td class="ok">成立。Claude 原寫「沒有木樁棧橋碼頭」被 Astra 駁回為過度否定，已改為「已知影像未見固定木樁棧橋」</td></tr>
+<tr><td>臨河建築是混合的：二層拱廊或外廊洋樓、二層矩形開口的西式建築、低矮大屋面的倉庫、傳統坡頂房舍，其間有圍牆、院落、樹</td><td>證據 1、2；Fischer 1900：歐人多住在沿河的 Bund；《社会百方面》(1897)：「半支那半洋風」的大廈高樓多</td><td class="ok">成立。Claude 原寫「皆為二層四坡頂外廊洋樓」被 Astra 駁回，已改</td></tr>
+<tr><td>洋行每天升旗；洋行前臨河有一片草地（1884 年）</td><td>John Dodd 1888 年在香港出版的 1884–85 年日記</td><td class="warn">單一來源；證據 1 的桅上有橫條旗</td></tr>
+<tr><td>1898 年 8 月洪水重創千秋街、建昌街、六館街</td><td>Davidson；《台清紀行》(1898，洪水後數日的日記)</td><td class="ok">確認（兩個獨立的親歷記述）</td></tr>
+</table></div>
+<p><b>舊圖稿核對</b>：河岸第 1 張畫了木樁棧橋與二層磚木混合房屋（<span class="warn">棧橋無證據；磚木混合構造無證據</span>；證據 1 所見是單層瓦頂房與亂石護岸）。洋行街畫成連續的二層紅磚拱廊街屋（<span class="bad">連續性、紅磚色、整段同型都不受影像支持</span>）。處置：兩張重畫；臨河面與街道面要分開處理，街道面目前沒有影像。</p>
+
+<h3>3.4 清代火車票房</h3>
+<div class="tw"><table>
+<tr><th>命題</th><th>依據</th><th>判定</th></tr>
+<tr><td>至遲 1891 年大稻埕已有鐵路客運</td><td>Astra：唐贊袞《臺陽見聞錄》所錄章程、池志澂《全臺遊記》、Davidson 親歷；Claude 已核其中 Denby 1888 年報告</td><td class="ok">確認</td></tr>
+<tr><td>接收時各站沒有月臺、沒有號誌</td><td>鐵道史コマ91（兩邊均核）、コマ92（Astra 核，稱為 1895-09-30 小山保政實查報告）、コマ96（新元鹿之助，兩邊均核）</td><td class="ok">成立</td></tr>
+<tr><td>站房是「不完全ナル土塊家屋」，事務室與候車處不完備</td><td>鐵道史コマ96、182</td><td class="warn">單一敘述傳統；直接否定「木造小屋」</td></tr>
+<tr><td>流傳照片中的西式拱廊建築是車站</td><td>Astra：國立臺灣歷史博物館影音目錄有研究者指認為德商公泰洋行（Claude 尚未能開啟核對）；Claude：鐵道史コマ161 記站地旁有德國人 Butler 的房屋敷地</td><td class="bad">不得採用</td></tr>
+<tr><td>大型鐵屋架棚廠是旅客站房</td><td>Astra：官方調查解釋為修理廠</td><td class="warn">歸屬未決</td></tr>
+</table></div>
+<p><b>舊圖稿核對</b>：木造小屋加長月臺鐵棚，月臺與鐵棚<span class="bad">與接收實查不符</span>，木造<span class="bad">與土塊家屋的記載不符</span>。兩邊獨立得到同一結論：站房主立面的層數與開間目前無據。處置：依規範不繪製，舊圖撤下，改為文字條目；站址附近的街景可用證據 5。</p>
+
+<h3>3.5 六館街</h3>
+<div class="tw"><table>
+<tr><th>命題</th><th>依據</th><th>判定</th></tr>
+<tr><td>1897 年六館街旁有一條溝渠</td><td>《臺灣總督府報》第 64 號（1897-04-21）告示第 22 號：大稻埕雜居地界線經過「六館街ノ傍ナル溝渠」</td><td class="warn">單一來源（官報）；位置、長度、構造不明</td></tr>
+<tr><td>路幅寬闊</td><td>通說；《社会百方面》(1897) 稱居留地一帶「街路狹隘なれども割合に清潔」</td><td class="warn">未解。Astra 指出兩者不必然矛盾（狹窄街區裡相對較寬）</td></tr>
+<tr><td>因六家洋行得名、1886 或 1887 年落成、全臺第一條洋樓街、劉銘傳設計</td><td>Astra 逐條查核</td><td class="bad">都查無原始依據；1887 年已有「六館口街」之名</td></tr>
+</table></div>
+<p><b>舊圖稿核對</b>：寬街、兩側二層紅磚拱門樓，<span class="warn">全部沒有證據</span>。兩邊都沒有找到可確認為六館街的原始影像。處置：依規範不繪製，舊圖撤下。</p>
+
+<h2>四、永樂座基準測試</h2>
+<p>Astra 在不給任何提示的情況下獨立重查，與先前成果比對：</p>
+<div class="tw"><table>
+<tr><th>先前已知</th><th>Astra 這次</th></tr>
+<tr><td>1931 年大眾葬影片</td><td class="ok">自行找到（影片與研究論文圖版）</td></tr>
+<tr><td>1957 年台影新聞正面鏡頭</td><td class="bad">沒找回（開了影片目錄，未定位到該片）</td></tr>
+<tr><td>門牌永樂町二丁目 94 番地</td><td class="warn">找到另一份當時文件：1944 年美國海軍《Civil Affairs Handbook: Taihoku Province》列在永樂町二丁目；番地沒找回。Claude 已核該手冊題名與日期，永樂町條在頁面後段尚未讀到</td></tr>
+<tr><td>「全臺北最大」不成立</td><td class="warn">指出座位數有四種說法、排名未解；沒找到新世界館的比較</td></tr>
+<tr><td>設計者未解</td><td class="ok">同樣查無</td></tr>
+<tr><td>—</td><td>新增：流傳的「永樂座外觀照片」歸屬有疑；判定目前不得出具有特定樓層、雕像、山牆的正面復原圖</td></tr>
+</table></div>
+<p>結論：影片與日文全文檢索是 Astra 的弱項，由 Claude 補；通說查核與實體拆分是 Astra 的強項。Claude 事先知道答案，這一題無法做真正的獨立測試。舊圖稿永樂座一張待下一輪對照 1931 與 1957 兩段影像後處置。</p>
+
+<h2>五、台帳</h2>
+<div class="tw"><table>
+<tr><th>狀態</th><th>數量</th><th>內容</th></tr>
+<tr><td>互驗進行中</td><td>5 棟</td><td>臺北橋（清末段已互驗，日治與戰後各代只有 Astra 獨立稿）、河岸、洋行街（這兩棟 Astra 的獨立稿還在跑，目前只做了影像與來源互驗）、六館街、火車票房</td></tr>
+<tr><td>基準測試</td><td>1 棟</td><td>永樂座</td></tr>
+<tr><td>Astra 獨立查進行中或排隊</td><td>9 棟</td><td>大稻埕其餘：永樂町市場、天馬茶房、山水亭、大安醫院、舊慈聖宮、法主公廟、禮拜堂、屈臣氏、太平町通</td></tr>
+<tr><td>未開始</td><td>62 棟</td><td>大同區 6、舊台北城 13、艋舺與西門 14、台北各區 18、淡水河對岸 11</td></tr>
+</table></div>
+<p>已順帶取得、留給舊台北城組的原始影像（同一本 1896 年寫真帖，均有攝影日期）：石坊街與花崗石牌坊、西門街亭仔腳、舊布政使衙門大門、北門樓閣與市街。</p>
+
+<h2>六、還沒做到的</h2>
+<ul>
+<li>《臺灣日日新報》全文、總督府公文類纂影像需要圖書館帳號或臨櫃。</li>
+<li>1892 年英國《Engineering》的大稻埕鐵路圖版、鐵道史コマ93 橋梁表與コマ40–41 路線圖，尚未取得可判讀的原圖。</li>
+<li>國家攝影文化中心的今村巳之助相簿（1897–1898）與法國軍官寫真帖，已知有大稻埕河岸影像，尚未開啟。</li>
+<li>歷史地圖疊合、地籍與建管資料都還沒做。</li>
+<li>本頁各表的判定，凡標「單一來源」者，尚未達到規範的確認門檻。</li>
+</ul>
+</main>
+<footer>影像出處：日本國立國會圖書館數位典藏（著作權保護期間屆滿）；Internet Archive 所藏 1900、1903 年出版品。</footer>
+</body>
+</html>
